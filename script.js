@@ -2,6 +2,568 @@ let currentInput = '0';
 let expression = '';
 let shouldResetDisplay = false;
 
+// Internationalization
+let currentLang = localStorage.getItem('lang') || 'ro';
+
+const translations = {
+    ro: {
+        brand_title: '✨ SupremeCalculator',
+        brand_tagline: 'Your go-to calculator website',
+        nav_standard: '🔢 Standard',
+        nav_health: '💪 BMI & Greutate',
+        nav_finance: '💸 Finanțe (Taxe & Credite)',
+        nav_math: '📐 Formule',
+        nav_time: '🕒 Timp & Vârstă',
+        nav_convert: '🌍 Conversii',
+
+        section_health: '💪 Calculatoare sănătate',
+        section_finance: '💸 Calculatoare finanțe, taxe & credite',
+        section_math: '📐 Calculatoare formule matematice',
+        section_time: '🕒 Calculatoare timp & vârstă',
+        section_convert: '🌍 Calculatoare conversii',
+
+        card_bmi_title: 'BMI (Indice Masă Corporală)',
+        card_weight_target_title: 'Țintă de greutate (BMI normal)',
+        card_vat_title: 'TVA (România – 19% implicit)',
+        card_salary_title: 'Salariu Net / Brut (simplificat)',
+        card_loan_title: 'Calculator rate credit (tip bancă)',
+        card_percent_title: 'Procent',
+        card_rule3_title: 'Regula de 3 simplă',
+        card_quadratic_title: 'Ecuație de gradul II: ax² + bx + c = 0',
+        card_age_title: 'Calculator vârstă',
+        card_datediff_title: 'Diferență între două date',
+        card_currency_title: 'Convertor valutar (exemplu RON / EUR / USD)',
+        card_length_title: 'Convertor lungime',
+
+        label_weight: 'Greutate (kg)',
+        label_height: 'Înălțime (cm)',
+        label_amount_no_vat: 'Sumă fără TVA',
+        label_vat_rate: 'Cotă TVA (%)',
+        label_amount: 'Sumă',
+        label_salary_type: 'Tip sumă',
+        label_loan_amount: 'Sumă credit (RON)',
+        label_loan_rate: 'Dobândă anuală (%)',
+        label_loan_years: 'Perioadă credit (ani)',
+        label_loan_paid_months: 'Luni deja plătite (opțional)',
+        label_value: 'Valoare',
+        label_percent: 'Procent (%)',
+        label_dob: 'Data nașterii',
+        label_refdate: 'Data de referință (opțional, implicit azi)',
+        label_start_date: 'Data de început',
+        label_end_date: 'Data de sfârșit',
+        label_from: 'Din',
+        label_to: 'În',
+
+        option_gross_net: 'Brut → Net (estimativ)',
+        option_net_gross: 'Net → Brut (estimativ)',
+
+        btn_calc_bmi: 'Calculează BMI',
+        btn_calc_weight_target: 'Calculează interval sănătos',
+        btn_calc_vat: 'Calculează TVA',
+        btn_calc_generic: 'Calculează',
+        btn_calc_loan: 'Calculează ratele',
+        btn_calc_rule3: 'Calculează x',
+        btn_calc_quadratic: 'Calculează rădăcinile',
+        btn_calc_age: 'Calculează vârsta',
+        btn_calc_datediff: 'Calculează diferența',
+        btn_convert: 'Convertește',
+
+        salary_disclaimer: 'Atenție: model simplificat, nu ține cont de toate deducerile legale.',
+        currency_disclaimer: 'Cursuri orientative. Pentru precizie, actualizează cu date reale de la banca ta sau BNR.',
+
+        ph_weight_example: 'ex: 70',
+        ph_height_example: 'ex: 175',
+        ph_amount_example: 'ex: 100',
+        ph_salary_example: 'ex: 5000',
+        ph_loan_example: 'ex: 50 000',
+        ph_rate_example: 'ex: 8.5',
+        ph_years_example: 'ex: 5',
+        ph_months_example: 'ex: 12',
+        ph_value_example: 'ex: 200',
+        ph_percent_example: 'ex: 15',
+        ph_a: 'a',
+        ph_b: 'b',
+        ph_c: 'c',
+
+        text_is_to: 'este la',
+        text_as: 'cum',
+        text_is_to_x: 'este la x',
+
+        // Dynamic messages
+        bmi_invalid: 'Te rugăm să introduci valori valide pentru greutate și înălțime.',
+        bmi_result: 'BMI: {value} ({category})',
+        bmi_underweight: 'Subponderal',
+        bmi_normal: 'Greutate normală',
+        bmi_overweight: 'Supraponderal',
+        bmi_obese: 'Obezitate',
+
+        weight_target_invalid: 'Te rugăm să introduci înălțimea.',
+        weight_target_result: 'Interval recomandat: {min} kg – {max} kg (BMI 18.5 – 24.9)',
+
+        vat_invalid: 'Te rugăm să introduci o sumă și o cotă de TVA valide.',
+        vat_result: 'TVA: {vat}\nTotal cu TVA: {total}',
+
+        salary_invalid: 'Te rugăm să introduci o sumă validă.',
+        salary_result_title: 'Estimare (neoficială):',
+        salary_result_body: 'Brut: {gross} RON\nNet: {net} RON',
+        salary_result_note: 'Atenție: acesta este un calcul orientativ, nu unul oficial.',
+
+        percent_invalid: 'Te rugăm să introduci o valoare și un procent valide.',
+        percent_result: '{rate}% din {base} este {value}.',
+
+        rule3_invalid: 'Completează toate valorile (a, b, c).',
+        rule3_result: 'x = {x}',
+
+        quadratic_invalid: 'Completează coeficienții a, b și c (a ≠ 0).',
+        quadratic_no_real: 'Ecuația nu are soluții reale (Δ < 0).',
+        quadratic_one_root: 'Δ = 0 ⇒ o singură soluție: x = {x}',
+        quadratic_two_roots: 'Δ = {delta} ⇒ două soluții: x₁ = {x1}, x₂ = {x2}',
+
+        loan_invalid: 'Te rugăm să introduci o sumă, dobândă și perioadă valide.',
+        loan_monthly: 'Rată lunară estimativă: {value} RON',
+        loan_total: 'Total de plată: {total} RON',
+        loan_interest: 'Dobândă totală: {interest} RON',
+        loan_remaining: 'Sold rămas după {months} luni: {remaining} RON',
+        loan_fully_paid: 'Creditul ar fi deja achitat integral pentru numărul introdus de luni.',
+        loan_note: 'Model orientativ, valorile exacte pot diferi în funcție de bancă, comisioane și tipul creditului.',
+
+        age_dob_missing: 'Te rugăm să selectezi data nașterii.',
+        age_ref_before_dob: 'Data de referință trebuie să fie după data nașterii.',
+        age_result: 'Ai aproximativ {years} ani, {months} luni și {days} zile.',
+
+        datediff_missing: 'Te rugăm să selectezi ambele date.',
+        datediff_invalid: 'Data de sfârșit trebuie să fie după data de început.',
+        datediff_result: 'Diferență: {days} zile\nAproximativ: {months} luni sau {years} ani.',
+
+        currency_invalid: 'Te rugăm să introduci o sumă validă.',
+        currency_unknown: 'Valută necunoscută.',
+        currency_result: '≈ {value} {to}\nCursuri aproximative. Actualizează cu valori reale pentru precizie.',
+
+        length_invalid: 'Te rugăm să introduci o valoare.',
+        length_unknown: 'Unitate necunoscută.',
+        length_result: '{value} {from} = {converted} {to}'
+    },
+    en: {
+        brand_title: '✨ SupremeCalculator',
+        brand_tagline: 'Your go-to calculator website',
+        nav_standard: '🔢 Standard',
+        nav_health: '💪 BMI & Weight',
+        nav_finance: '💸 Finance (Taxes & Loans)',
+        nav_math: '📐 Formulas',
+        nav_time: '🕒 Time & Age',
+        nav_convert: '🌍 Conversions',
+
+        section_health: '💪 Health calculators',
+        section_finance: '💸 Finance, tax & loan calculators',
+        section_math: '📐 Math formula calculators',
+        section_time: '🕒 Time & age calculators',
+        section_convert: '🌍 Conversion calculators',
+
+        card_bmi_title: 'BMI (Body Mass Index)',
+        card_weight_target_title: 'Healthy weight range (normal BMI)',
+        card_vat_title: 'VAT (Romania – 19% default)',
+        card_salary_title: 'Net / Gross salary (simplified)',
+        card_loan_title: 'Loan repayment calculator',
+        card_percent_title: 'Percentage',
+        card_rule3_title: 'Rule of three',
+        card_quadratic_title: 'Quadratic equation: ax² + bx + c = 0',
+        card_age_title: 'Age calculator',
+        card_datediff_title: 'Date difference',
+        card_currency_title: 'Currency converter (RON / EUR / USD example)',
+        card_length_title: 'Length converter',
+
+        label_weight: 'Weight (kg)',
+        label_height: 'Height (cm)',
+        label_amount_no_vat: 'Amount without VAT',
+        label_vat_rate: 'VAT rate (%)',
+        label_amount: 'Amount',
+        label_salary_type: 'Amount type',
+        label_loan_amount: 'Loan amount (RON)',
+        label_loan_rate: 'Annual interest rate (%)',
+        label_loan_years: 'Loan period (years)',
+        label_loan_paid_months: 'Months already paid (optional)',
+        label_value: 'Value',
+        label_percent: 'Percent (%)',
+        label_dob: 'Date of birth',
+        label_refdate: 'Reference date (optional, defaults to today)',
+        label_start_date: 'Start date',
+        label_end_date: 'End date',
+        label_from: 'From',
+        label_to: 'To',
+
+        option_gross_net: 'Gross → Net (estimate)',
+        option_net_gross: 'Net → Gross (estimate)',
+
+        btn_calc_bmi: 'Calculate BMI',
+        btn_calc_weight_target: 'Calculate healthy range',
+        btn_calc_vat: 'Calculate VAT',
+        btn_calc_generic: 'Calculate',
+        btn_calc_loan: 'Calculate loan',
+        btn_calc_rule3: 'Calculate x',
+        btn_calc_quadratic: 'Solve equation',
+        btn_calc_age: 'Calculate age',
+        btn_calc_datediff: 'Calculate difference',
+        btn_convert: 'Convert',
+
+        salary_disclaimer: 'Note: simplified model, does not include all legal deductions.',
+        currency_disclaimer: 'Approximate rates. For accuracy, use real data from your bank or central bank.',
+
+        ph_weight_example: 'e.g. 70',
+        ph_height_example: 'e.g. 175',
+        ph_amount_example: 'e.g. 100',
+        ph_salary_example: 'e.g. 5000',
+        ph_loan_example: 'e.g. 50 000',
+        ph_rate_example: 'e.g. 8.5',
+        ph_years_example: 'e.g. 5',
+        ph_months_example: 'e.g. 12',
+        ph_value_example: 'e.g. 200',
+        ph_percent_example: 'e.g. 15',
+        ph_a: 'a',
+        ph_b: 'b',
+        ph_c: 'c',
+
+        text_is_to: 'is to',
+        text_as: 'as',
+        text_is_to_x: 'is to x',
+
+        bmi_invalid: 'Please enter valid values for weight and height.',
+        bmi_result: 'BMI: {value} ({category})',
+        bmi_underweight: 'Underweight',
+        bmi_normal: 'Normal weight',
+        bmi_overweight: 'Overweight',
+        bmi_obese: 'Obesity',
+
+        weight_target_invalid: 'Please enter height.',
+        weight_target_result: 'Recommended range: {min} kg – {max} kg (BMI 18.5 – 24.9)',
+
+        vat_invalid: 'Please enter a valid amount and VAT rate.',
+        vat_result: 'VAT: {vat}\nTotal with VAT: {total}',
+
+        salary_invalid: 'Please enter a valid amount.',
+        salary_result_title: 'Estimate (unofficial):',
+        salary_result_body: 'Gross: {gross} RON\nNet: {net} RON',
+        salary_result_note: 'Note: this is an approximate calculation, not an official one.',
+
+        percent_invalid: 'Please enter a valid value and percentage.',
+        percent_result: '{rate}% of {base} is {value}.',
+
+        rule3_invalid: 'Please fill in all values (a, b, c).',
+        rule3_result: 'x = {x}',
+
+        quadratic_invalid: 'Please fill in coefficients a, b and c (a ≠ 0).',
+        quadratic_no_real: 'The equation has no real solutions (Δ < 0).',
+        quadratic_one_root: 'Δ = 0 ⇒ one solution: x = {x}',
+        quadratic_two_roots: 'Δ = {delta} ⇒ two solutions: x₁ = {x1}, x₂ = {x2}',
+
+        loan_invalid: 'Please enter a valid amount, interest rate and period.',
+        loan_monthly: 'Estimated monthly payment: {value} RON',
+        loan_total: 'Total to pay: {total} RON',
+        loan_interest: 'Total interest: {interest} RON',
+        loan_remaining: 'Remaining balance after {months} months: {remaining} RON',
+        loan_fully_paid: 'The loan would already be fully repaid for the given number of months.',
+        loan_note: 'Approximate model, exact values depend on the bank, fees and loan type.',
+
+        age_dob_missing: 'Please select date of birth.',
+        age_ref_before_dob: 'Reference date must be after date of birth.',
+        age_result: 'You are about {years} years, {months} months and {days} days old.',
+
+        datediff_missing: 'Please select both dates.',
+        datediff_invalid: 'End date must be after start date.',
+        datediff_result: 'Difference: {days} days\nApprox.: {months} months or {years} years.',
+
+        currency_invalid: 'Please enter a valid amount.',
+        currency_unknown: 'Unknown currency.',
+        currency_result: '≈ {value} {to}\nApproximate rates. Use real data for accuracy.',
+
+        length_invalid: 'Please enter a value.',
+        length_unknown: 'Unknown unit.',
+        length_result: '{value} {from} = {converted} {to}'
+    },
+    fr: {
+        brand_title: '✨ SupremeCalculator',
+        brand_tagline: 'Votre site de calculs préféré',
+        nav_standard: '🔢 Standard',
+        nav_health: '💪 IMC & Poids',
+        nav_finance: '💸 Finances (Taxes & Crédits)',
+        nav_math: '📐 Formules',
+        nav_time: '🕒 Temps & Âge',
+        nav_convert: '🌍 Conversions',
+
+        section_health: '💪 Calculatrices santé',
+        section_finance: '💸 Calculatrices finances, impôts & crédits',
+        section_math: '📐 Calculatrices de formules mathématiques',
+        section_time: '🕒 Calculatrices de temps & âge',
+        section_convert: '🌍 Calculatrices de conversion',
+
+        card_bmi_title: 'IMC (Indice de Masse Corporelle)',
+        card_weight_target_title: 'Poids santé (IMC normal)',
+        card_vat_title: 'TVA (Roumanie – 19% par défaut)',
+        card_salary_title: 'Salaire Net / Brut (simplifié)',
+        card_loan_title: 'Calculateur de crédit',
+        card_percent_title: 'Pourcentage',
+        card_rule3_title: 'Règle de trois',
+        card_quadratic_title: 'Équation du 2ᵉ degré : ax² + bx + c = 0',
+        card_age_title: 'Calculateur d’âge',
+        card_datediff_title: 'Différence entre deux dates',
+        card_currency_title: 'Convertisseur de devises (ex. RON / EUR / USD)',
+        card_length_title: 'Convertisseur de longueurs',
+
+        label_weight: 'Poids (kg)',
+        label_height: 'Taille (cm)',
+        label_amount_no_vat: 'Montant hors TVA',
+        label_vat_rate: 'Taux TVA (%)',
+        label_amount: 'Montant',
+        label_salary_type: 'Type de montant',
+        label_loan_amount: 'Montant du crédit (RON)',
+        label_loan_rate: 'Taux annuel (%)',
+        label_loan_years: 'Durée du crédit (années)',
+        label_loan_paid_months: 'Mois déjà payés (optionnel)',
+        label_value: 'Valeur',
+        label_percent: 'Pourcentage (%)',
+        label_dob: 'Date de naissance',
+        label_refdate: 'Date de référence (optionnelle, par défaut aujourd’hui)',
+        label_start_date: 'Date de début',
+        label_end_date: 'Date de fin',
+        label_from: 'De',
+        label_to: 'Vers',
+
+        option_gross_net: 'Brut → Net (estimatif)',
+        option_net_gross: 'Net → Brut (estimatif)',
+
+        btn_calc_bmi: 'Calculer IMC',
+        btn_calc_weight_target: 'Calculer la plage santé',
+        btn_calc_vat: 'Calculer la TVA',
+        btn_calc_generic: 'Calculer',
+        btn_calc_loan: 'Calculer le crédit',
+        btn_calc_rule3: 'Calculer x',
+        btn_calc_quadratic: 'Résoudre l’équation',
+        btn_calc_age: 'Calculer l’âge',
+        btn_calc_datediff: 'Calculer la différence',
+        btn_convert: 'Convertir',
+
+        salary_disclaimer: 'Remarque : modèle simplifié, ne tient pas compte de toutes les déductions légales.',
+        currency_disclaimer: 'Taux approximatifs. Pour la précision, utilisez les données réelles de votre banque.',
+
+        ph_weight_example: 'ex : 70',
+        ph_height_example: 'ex : 175',
+        ph_amount_example: 'ex : 100',
+        ph_salary_example: 'ex : 5000',
+        ph_loan_example: 'ex : 50 000',
+        ph_rate_example: 'ex : 8.5',
+        ph_years_example: 'ex : 5',
+        ph_months_example: 'ex : 12',
+        ph_value_example: 'ex : 200',
+        ph_percent_example: 'ex : 15',
+        ph_a: 'a',
+        ph_b: 'b',
+        ph_c: 'c',
+
+        text_is_to: 'est à',
+        text_as: 'comme',
+        text_is_to_x: 'est à x',
+
+        bmi_invalid: 'Veuillez saisir des valeurs valides pour le poids et la taille.',
+        bmi_result: 'IMC : {value} ({category})',
+        bmi_underweight: 'Insuffisance pondérale',
+        bmi_normal: 'Poids normal',
+        bmi_overweight: 'Surpoids',
+        bmi_obese: 'Obésité',
+
+        weight_target_invalid: 'Veuillez saisir la taille.',
+        weight_target_result: 'Plage recommandée : {min} kg – {max} kg (IMC 18,5 – 24,9)',
+
+        vat_invalid: 'Veuillez saisir un montant et un taux de TVA valides.',
+        vat_result: 'TVA : {vat}\nTotal TTC : {total}',
+
+        salary_invalid: 'Veuillez saisir un montant valide.',
+        salary_result_title: 'Estimation (non officielle) :',
+        salary_result_body: 'Brut : {gross} RON\nNet : {net} RON',
+        salary_result_note: 'Remarque : calcul approximatif, non officiel.',
+
+        percent_invalid: 'Veuillez saisir une valeur et un pourcentage valides.',
+        percent_result: '{rate}% de {base} = {value}.',
+
+        rule3_invalid: 'Veuillez remplir toutes les valeurs (a, b, c).',
+        rule3_result: 'x = {x}',
+
+        quadratic_invalid: 'Veuillez remplir les coefficients a, b et c (a ≠ 0).',
+        quadratic_no_real: 'L’équation n’a pas de solutions réelles (Δ < 0).',
+        quadratic_one_root: 'Δ = 0 ⇒ une seule solution : x = {x}',
+        quadratic_two_roots: 'Δ = {delta} ⇒ deux solutions : x₁ = {x1}, x₂ = {x2}',
+
+        loan_invalid: 'Veuillez saisir un montant, un taux et une durée valides.',
+        loan_monthly: 'Mensualité estimée : {value} RON',
+        loan_total: 'Total à payer : {total} RON',
+        loan_interest: 'Intérêts totaux : {interest} RON',
+        loan_remaining: 'Capital restant après {months} mois : {remaining} RON',
+        loan_fully_paid: 'Le crédit serait déjà remboursé pour ce nombre de mois.',
+        loan_note: 'Modèle approximatif, les valeurs exactes dépendent de la banque, des frais et du type de crédit.',
+
+        age_dob_missing: 'Veuillez sélectionner la date de naissance.',
+        age_ref_before_dob: 'La date de référence doit être postérieure à la date de naissance.',
+        age_result: 'Vous avez environ {years} ans, {months} mois et {days} jours.',
+
+        datediff_missing: 'Veuillez sélectionner les deux dates.',
+        datediff_invalid: 'La date de fin doit être postérieure à la date de début.',
+        datediff_result: 'Différence : {days} jours\nEnviron : {months} mois ou {years} ans.',
+
+        currency_invalid: 'Veuillez saisir un montant valide.',
+        currency_unknown: 'Devise inconnue.',
+        currency_result: '≈ {value} {to}\nTaux approximatifs. Utilisez des données réelles pour la précision.',
+
+        length_invalid: 'Veuillez saisir une valeur.',
+        length_unknown: 'Unité inconnue.',
+        length_result: '{value} {from} = {converted} {to}'
+    },
+    de: {
+        brand_title: '✨ SupremeCalculator',
+        brand_tagline: 'Deine Anlaufstelle für Online-Rechner',
+        nav_standard: '🔢 Standard',
+        nav_health: '💪 BMI & Gewicht',
+        nav_finance: '💸 Finanzen (Steuern & Kredite)',
+        nav_math: '📐 Formeln',
+        nav_time: '🕒 Zeit & Alter',
+        nav_convert: '🌍 Umrechnungen',
+
+        section_health: '💪 Gesundheitsrechner',
+        section_finance: '💸 Finanz-, Steuer- & Kreditrechner',
+        section_math: '📐 Mathematik-Formelrechner',
+        section_time: '🕒 Zeit- & Altersrechner',
+        section_convert: '🌍 Umrechnungsrechner',
+
+        card_bmi_title: 'BMI (Body-Mass-Index)',
+        card_weight_target_title: 'Gesunder Gewichtsbereich (normaler BMI)',
+        card_vat_title: 'MwSt. (Rumänien – 19 % Standard)',
+        card_salary_title: 'Netto-/Bruttolohn (vereinfacht)',
+        card_loan_title: 'Kreditratenrechner',
+        card_percent_title: 'Prozent',
+        card_rule3_title: 'Dreisatz',
+        card_quadratic_title: 'Quadratische Gleichung: ax² + bx + c = 0',
+        card_age_title: 'Altersrechner',
+        card_datediff_title: 'Datumsdifferenz',
+        card_currency_title: 'Währungsrechner (Beispiel RON / EUR / USD)',
+        card_length_title: 'Längenrechner',
+
+        label_weight: 'Gewicht (kg)',
+        label_height: 'Größe (cm)',
+        label_amount_no_vat: 'Betrag ohne MwSt.',
+        label_vat_rate: 'MwSt.-Satz (%)',
+        label_amount: 'Betrag',
+        label_salary_type: 'Betragsart',
+        label_loan_amount: 'Kreditbetrag (RON)',
+        label_loan_rate: 'Jahreszins (%)',
+        label_loan_years: 'Kreditlaufzeit (Jahre)',
+        label_loan_paid_months: 'Bereits gezahlte Monate (optional)',
+        label_value: 'Wert',
+        label_percent: 'Prozent (%)',
+        label_dob: 'Geburtsdatum',
+        label_refdate: 'Stichtag (optional, Standard: heute)',
+        label_start_date: 'Anfangsdatum',
+        label_end_date: 'Enddatum',
+        label_from: 'Von',
+        label_to: 'Nach',
+
+        option_gross_net: 'Brutto → Netto (Schätzung)',
+        option_net_gross: 'Netto → Brutto (Schätzung)',
+
+        btn_calc_bmi: 'BMI berechnen',
+        btn_calc_weight_target: 'Gesunden Bereich berechnen',
+        btn_calc_vat: 'MwSt. berechnen',
+        btn_calc_generic: 'Berechnen',
+        btn_calc_loan: 'Kredit berechnen',
+        btn_calc_rule3: 'x berechnen',
+        btn_calc_quadratic: 'Gleichung lösen',
+        btn_calc_age: 'Alter berechnen',
+        btn_calc_datediff: 'Differenz berechnen',
+        btn_convert: 'Umrechnen',
+
+        salary_disclaimer: 'Hinweis: vereinfachtes Modell, berücksichtigt nicht alle gesetzlichen Abzüge.',
+        currency_disclaimer: 'Ungefähre Kurse. Für Genauigkeit echte Bank- oder Zentralbankdaten verwenden.',
+
+        ph_weight_example: 'z.B. 70',
+        ph_height_example: 'z.B. 175',
+        ph_amount_example: 'z.B. 100',
+        ph_salary_example: 'z.B. 5000',
+        ph_loan_example: 'z.B. 50 000',
+        ph_rate_example: 'z.B. 8.5',
+        ph_years_example: 'z.B. 5',
+        ph_months_example: 'z.B. 12',
+        ph_value_example: 'z.B. 200',
+        ph_percent_example: 'z.B. 15',
+        ph_a: 'a',
+        ph_b: 'b',
+        ph_c: 'c',
+
+        text_is_to: 'steht zu',
+        text_as: 'wie',
+        text_is_to_x: 'steht zu x',
+
+        bmi_invalid: 'Bitte gib gültige Werte für Gewicht und Größe ein.',
+        bmi_result: 'BMI: {value} ({category})',
+        bmi_underweight: 'Untergewicht',
+        bmi_normal: 'Normalgewicht',
+        bmi_overweight: 'Übergewicht',
+        bmi_obese: 'Adipositas',
+
+        weight_target_invalid: 'Bitte gib die Größe ein.',
+        weight_target_result: 'Empfohlener Bereich: {min} kg – {max} kg (BMI 18,5 – 24,9)',
+
+        vat_invalid: 'Bitte gib einen gültigen Betrag und MwSt.-Satz ein.',
+        vat_result: 'MwSt.: {vat}\nGesamt inkl. MwSt.: {total}',
+
+        salary_invalid: 'Bitte gib einen gültigen Betrag ein.',
+        salary_result_title: 'Schätzung (inoffiziell):',
+        salary_result_body: 'Brutto: {gross} RON\nNetto: {net} RON',
+        salary_result_note: 'Hinweis: dies ist eine ungefähre Berechnung, nicht offiziell.',
+
+        percent_invalid: 'Bitte gib einen gültigen Wert und Prozentsatz ein.',
+        percent_result: '{rate}% von {base} sind {value}.',
+
+        rule3_invalid: 'Bitte fülle alle Werte aus (a, b, c).',
+        rule3_result: 'x = {x}',
+
+        quadratic_invalid: 'Bitte gib die Koeffizienten a, b und c ein (a ≠ 0).',
+        quadratic_no_real: 'Die Gleichung hat keine reellen Lösungen (Δ < 0).',
+        quadratic_one_root: 'Δ = 0 ⇒ eine Lösung: x = {x}',
+        quadratic_two_roots: 'Δ = {delta} ⇒ zwei Lösungen: x₁ = {x1}, x₂ = {x2}',
+
+        loan_invalid: 'Bitte gib einen gültigen Betrag, Zinssatz und Zeitraum ein.',
+        loan_monthly: 'Monatliche Rate (geschätzt): {value} RON',
+        loan_total: 'Gesamtbetrag: {total} RON',
+        loan_interest: 'Zinskosten gesamt: {interest} RON',
+        loan_remaining: 'Restschuld nach {months} Monaten: {remaining} RON',
+        loan_fully_paid: 'Der Kredit wäre für die angegebene Monatszahl bereits abbezahlt.',
+        loan_note: 'Ungefähres Modell, exakte Werte hängen von Bank, Gebühren und Kredittyp ab.',
+
+        age_dob_missing: 'Bitte wähle das Geburtsdatum.',
+        age_ref_before_dob: 'Der Stichtag muss nach dem Geburtsdatum liegen.',
+        age_result: 'Du bist ungefähr {years} Jahre, {months} Monate und {days} Tage alt.',
+
+        datediff_missing: 'Bitte wähle beide Daten.',
+        datediff_invalid: 'Das Enddatum muss nach dem Anfangsdatum liegen.',
+        datediff_result: 'Differenz: {days} Tage\nCa.: {months} Monate oder {years} Jahre.',
+
+        currency_invalid: 'Bitte gib einen gültigen Betrag ein.',
+        currency_unknown: 'Unbekannte Währung.',
+        currency_result: '≈ {value} {to}\nUngefähre Kurse. Verwende echte Daten für Genauigkeit.',
+
+        length_invalid: 'Bitte gib einen Wert ein.',
+        length_unknown: 'Unbekannte Einheit.',
+        length_result: '{value} {from} = {converted} {to}'
+    }
+};
+
+function t(key, params) {
+    const pack = translations[currentLang] || translations.ro;
+    let text = pack[key] || translations.ro[key] || key;
+    if (params) {
+        Object.keys(params).forEach((p) => {
+            text = text.replace(`{${p}}`, params[p]);
+        });
+    }
+    return text;
+}
+
 const resultDisplay = document.getElementById('result');
 const expressionDisplay = document.getElementById('expression');
 
@@ -32,6 +594,36 @@ document.addEventListener('keydown', (e) => {
         clearEntry();
     }
 });
+
+function applyTranslations() {
+    document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        const translated = t(key);
+        if (translated) el.textContent = translated;
+    });
+
+    document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
+        const key = el.getAttribute('data-i18n-placeholder');
+        const translated = t(key);
+        if (translated) el.placeholder = translated;
+    });
+}
+
+function setupLanguageSwitcher() {
+    const buttons = document.querySelectorAll('.lang-btn');
+    buttons.forEach((btn) => {
+        const lang = btn.getAttribute('data-lang');
+        if (lang === currentLang) {
+            btn.classList.add('active');
+        }
+        btn.addEventListener('click', () => {
+            currentLang = lang;
+            localStorage.setItem('lang', currentLang);
+            buttons.forEach((b) => b.classList.toggle('active', b === btn));
+            applyTranslations();
+        });
+    });
+}
 
 // Switch between calculator sections
 function switchCalculator(sectionId) {
@@ -191,7 +783,7 @@ function calculateLoan() {
     const output = document.getElementById('loanResult');
 
     if (!amount || !annualRate || !years || amount <= 0 || annualRate <= 0 || years <= 0) {
-        output.textContent = 'Te rugăm să introduci o sumă, dobândă și perioadă valide.';
+        output.textContent = t('loan_invalid');
         return;
     }
 
@@ -210,17 +802,20 @@ function calculateLoan() {
         const remainingBalance =
             amount * Math.pow(1 + r, k) -
             monthly * (Math.pow(1 + r, k) - 1) / r;
-        remainingText = `<br>Sold rămas după ${k} luni: ${remainingBalance.toFixed(2)} RON`;
+        remainingText = '<br>' + t('loan_remaining', {
+            months: k,
+            remaining: remainingBalance.toFixed(2)
+        });
     } else if (paidMonths >= n) {
-        remainingText = '<br>Creditul ar fi deja achitat integral pentru numărul introdus de luni.';
+        remainingText = '<br>' + t('loan_fully_paid');
     }
 
     output.innerHTML = `
-        Rată lunară estimativă: <strong>${monthly.toFixed(2)} RON</strong><br>
-        Total de plată: ${totalToPay.toFixed(2)} RON<br>
-        Dobândă totală: ${totalInterest.toFixed(2)} RON
+        ${t('loan_monthly', { value: monthly.toFixed(2) })}<br>
+        ${t('loan_total', { total: totalToPay.toFixed(2) })}<br>
+        ${t('loan_interest', { interest: totalInterest.toFixed(2) })}
         ${remainingText}
-        <br><small>Model orientativ, valorile exacte pot diferi în funcție de bancă, comisioane și tipul creditului.</small>
+        <br><small>${t('loan_note')}</small>
     `;
 
     trackEvent('Finance', 'Loan', 'Calculated');
@@ -233,7 +828,7 @@ function calculateAge() {
     const output = document.getElementById('ageResult');
 
     if (!dobValue) {
-        output.textContent = 'Te rugăm să selectezi data nașterii.';
+        output.textContent = t('age_dob_missing');
         return;
     }
 
@@ -241,7 +836,7 @@ function calculateAge() {
     const refDate = refValue ? new Date(refValue) : new Date();
 
     if (refDate < dob) {
-        output.textContent = 'Data de referință trebuie să fie după data nașterii.';
+        output.textContent = t('age_ref_before_dob');
         return;
     }
 
@@ -260,7 +855,7 @@ function calculateAge() {
         months += 12;
     }
 
-    output.textContent = `Ai aproximativ ${years} ani, ${months} luni și ${days} zile.`;
+    output.textContent = t('age_result', { years, months, days });
     trackEvent('Time', 'Age', 'Calculated');
 }
 
@@ -270,7 +865,7 @@ function calculateDateDiff() {
     const output = document.getElementById('dateDiffResult');
 
     if (!startValue || !endValue) {
-        output.textContent = 'Te rugăm să selectezi ambele date.';
+        output.textContent = t('datediff_missing');
         return;
     }
 
@@ -278,7 +873,7 @@ function calculateDateDiff() {
     const end = new Date(endValue);
 
     if (end < start) {
-        output.textContent = 'Data de sfârșit trebuie să fie după data de început.';
+        output.textContent = t('datediff_invalid');
         return;
     }
 
@@ -287,10 +882,11 @@ function calculateDateDiff() {
     const yearsApprox = (days / 365.25).toFixed(2);
     const monthsApprox = (days / 30.44).toFixed(1);
 
-    output.innerHTML = `
-        Diferență: <strong>${days} zile</strong><br>
-        Aproximativ: ${monthsApprox} luni sau ${yearsApprox} ani.
-    `;
+    output.innerHTML = t('datediff_result', {
+        days,
+        months: monthsApprox,
+        years: yearsApprox
+    }).replace('\n', '<br>');
     trackEvent('Time', 'DateDiff', 'Calculated');
 }
 
@@ -302,7 +898,7 @@ function convertCurrency() {
     const output = document.getElementById('currencyResult');
 
     if (!amount || amount <= 0) {
-        output.innerHTML = '<small>Te rugăm să introduci o sumă validă.</small>';
+        output.innerHTML = `<small>${t('currency_invalid')}</small>`;
         return;
     }
 
@@ -314,17 +910,17 @@ function convertCurrency() {
     };
 
     if (!ratesToRON[from] || !ratesToRON[to]) {
-        output.innerHTML = '<small>Valută necunoscută.</small>';
+        output.innerHTML = `<small>${t('currency_unknown')}</small>`;
         return;
     }
 
     const amountInRON = amount * ratesToRON[from];
     const converted = amountInRON / ratesToRON[to];
 
-    output.innerHTML = `
-        ≈ <strong>${converted.toFixed(2)} ${to}</strong>
-        <br><small>Cursuri aproximative. Actualizează cu valori reale pentru precizie.</small>
-    `;
+    output.innerHTML = t('currency_result', {
+        value: converted.toFixed(2),
+        to
+    }).replace('\n', '<br><br>');
 
     trackEvent('Conversion', 'Currency', `${from}-${to}`);
 }
@@ -336,7 +932,7 @@ function convertLength() {
     const output = document.getElementById('lengthResult');
 
     if (!value && value !== 0) {
-        output.textContent = 'Te rugăm să introduci o valoare.';
+        output.textContent = t('length_invalid');
         return;
     }
 
@@ -347,14 +943,19 @@ function convertLength() {
     };
 
     if (!toMeters[from] || !toMeters[to]) {
-        output.textContent = 'Unitate necunoscută.';
+        output.textContent = t('length_unknown');
         return;
     }
 
     const inMeters = value * toMeters[from];
     const converted = inMeters / toMeters[to];
 
-    output.textContent = `${value} ${from} = ${converted.toFixed(4)} ${to}`;
+    output.textContent = t('length_result', {
+        value,
+        from,
+        converted: converted.toFixed(4),
+        to
+    });
     trackEvent('Conversion', 'Length', `${from}-${to}`);
 }
 // HEALTH CALCULATORS
@@ -364,20 +965,21 @@ function calculateBMI() {
     const output = document.getElementById('bmiResult');
 
     if (!weight || !heightCm || weight <= 0 || heightCm <= 0) {
-        output.textContent = 'Te rugăm să introduci valori valide pentru greutate și înălțime.';
+        output.textContent = t('bmi_invalid');
         return;
     }
 
     const heightM = heightCm / 100;
     const bmi = weight / (heightM * heightM);
-    let category = '';
+    let categoryKey = '';
 
-    if (bmi < 18.5) category = 'Subponderal';
-    else if (bmi < 25) category = 'Greutate normală';
-    else if (bmi < 30) category = 'Supraponderal';
-    else category = 'Obezitate';
+    if (bmi < 18.5) categoryKey = 'bmi_underweight';
+    else if (bmi < 25) categoryKey = 'bmi_normal';
+    else if (bmi < 30) categoryKey = 'bmi_overweight';
+    else categoryKey = 'bmi_obese';
 
-    output.textContent = `BMI: ${bmi.toFixed(1)} (${category})`;
+    const category = t(categoryKey);
+    output.textContent = t('bmi_result', { value: bmi.toFixed(1), category });
     trackEvent('Health', 'BMI', 'Calculated');
 }
 
@@ -386,7 +988,7 @@ function calculateWeightTarget() {
     const output = document.getElementById('weightTargetResult');
 
     if (!heightCm || heightCm <= 0) {
-        output.textContent = 'Te rugăm să introduci înălțimea.';
+        output.textContent = t('weight_target_invalid');
         return;
     }
 
@@ -394,7 +996,10 @@ function calculateWeightTarget() {
     const minWeight = 18.5 * heightM * heightM;
     const maxWeight = 24.9 * heightM * heightM;
 
-    output.textContent = `Interval recomandat: ${minWeight.toFixed(1)} kg – ${maxWeight.toFixed(1)} kg (BMI 18.5 – 24.9)`;
+    output.textContent = t('weight_target_result', {
+        min: minWeight.toFixed(1),
+        max: maxWeight.toFixed(1)
+    });
     trackEvent('Health', 'WeightTarget', 'Calculated');
 }
 
@@ -405,17 +1010,17 @@ function calculateVAT() {
     const output = document.getElementById('vatResult');
 
     if (isNaN(base) || isNaN(rate)) {
-        output.textContent = 'Te rugăm să introduci o sumă și o cotă de TVA valide.';
+        output.textContent = t('vat_invalid');
         return;
     }
 
     const vat = base * (rate / 100);
     const total = base + vat;
 
-    output.innerHTML = `
-        TVA: ${vat.toFixed(2)}<br>
-        Total cu TVA: ${total.toFixed(2)}
-    `;
+    output.innerHTML = t('vat_result', {
+        vat: vat.toFixed(2),
+        total: total.toFixed(2)
+    }).replace('\n', '<br>');
     trackEvent('Taxes', 'VAT', 'Calculated');
 }
 
@@ -426,7 +1031,7 @@ function calculateSalary() {
     const output = document.getElementById('salaryResult');
 
     if (!amount || amount <= 0) {
-        output.innerHTML = '<small>Te rugăm să introduci o sumă validă.</small>';
+        output.innerHTML = `<small>${t('salary_invalid')}</small>`;
         return;
     }
 
@@ -447,10 +1052,12 @@ function calculateSalary() {
     }
 
     output.innerHTML = `
-        <strong>Estimare (neoficială):</strong><br>
-        Brut: ${gross.toFixed(0)} RON<br>
-        Net: ${net.toFixed(0)} RON<br>
-        <small>Atenție: acesta este un calcul orientativ, nu unul oficial.</small>
+        <strong>${t('salary_result_title')}</strong><br>
+        ${t('salary_result_body', {
+            gross: gross.toFixed(0),
+            net: net.toFixed(0)
+        }).replace('\n', '<br>')}<br>
+        <small>${t('salary_result_note')}</small>
     `;
     trackEvent('Taxes', 'Salary', type === 'gross' ? 'GrossToNet' : 'NetToGross');
 }
@@ -462,12 +1069,16 @@ function calculatePercent() {
     const output = document.getElementById('percentResult');
 
     if (isNaN(base) || isNaN(rate)) {
-        output.textContent = 'Te rugăm să introduci o valoare și un procent valide.';
+        output.textContent = t('percent_invalid');
         return;
     }
 
     const value = base * (rate / 100);
-    output.textContent = `${rate}% din ${base} este ${value.toFixed(2)}.`;
+    output.textContent = t('percent_result', {
+        rate,
+        base,
+        value: value.toFixed(2)
+    });
     trackEvent('Math', 'Percent', 'Calculated');
 }
 
@@ -478,12 +1089,12 @@ function calculateRuleOfThree() {
     const output = document.getElementById('r3Result');
 
     if (!a || !b || !c) {
-        output.textContent = 'Completează toate valorile (a, b, c).';
+        output.textContent = t('rule3_invalid');
         return;
     }
 
     const x = (b * c) / a;
-    output.textContent = `x = ${x.toFixed(2)}`;
+    output.textContent = t('rule3_result', { x: x.toFixed(2) });
     trackEvent('Math', 'RuleOfThree', 'Calculated');
 }
 
@@ -494,22 +1105,28 @@ function solveQuadratic() {
     const output = document.getElementById('quadraticResult');
 
     if (!a || isNaN(b) || isNaN(c)) {
-        output.textContent = 'Completează coeficienții a, b și c (a ≠ 0).';
+        output.textContent = t('quadratic_invalid');
         return;
     }
 
     const delta = b * b - 4 * a * c;
 
     if (delta < 0) {
-        output.textContent = 'Ecuația nu are soluții reale (Δ < 0).';
+        output.textContent = t('quadratic_no_real');
     } else if (delta === 0) {
         const x = -b / (2 * a);
-        output.textContent = `Δ = 0 ⇒ o singură soluție: x = ${x.toFixed(4)}`;
+        output.textContent = t('quadratic_one_root', {
+            x: x.toFixed(4)
+        });
     } else {
         const sqrtDelta = Math.sqrt(delta);
         const x1 = (-b - sqrtDelta) / (2 * a);
         const x2 = (-b + sqrtDelta) / (2 * a);
-        output.textContent = `Δ = ${delta.toFixed(4)} ⇒ două soluții: x₁ = ${x1.toFixed(4)}, x₂ = ${x2.toFixed(4)}`;
+        output.textContent = t('quadratic_two_roots', {
+            delta: delta.toFixed(4),
+            x1: x1.toFixed(4),
+            x2: x2.toFixed(4)
+        });
     }
 
     trackEvent('Math', 'Quadratic', 'Calculated');
@@ -598,6 +1215,9 @@ function subscribeNewsletter(event) {
 
 // Verifică dacă utilizatorul a închis banner-urile anterior
 window.addEventListener('load', () => {
+    setupLanguageSwitcher();
+    applyTranslations();
+
     const top = document.getElementById('adBannerTop');
     const bottom = document.getElementById('adBannerBottom');
 
