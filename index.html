@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator Modern 🚀</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google AdSense - Înlocuiește cu codul tău -->
+    <!-- <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXX" crossorigin="anonymous"></script> -->
+</head>
+<body>
+    <div class="container">
+        <div class="calculator">
+            <div class="calculator-header">
+                <div class="brand">
+                    <h1>✨ SupremeCalculator</h1>
+                    <p class="tagline">Your go-to calculator website</p>
+                </div>
+                <div class="header-actions">
+                    <button class="btn-premium" onclick="showPremium()" title="Versiune Premium">
+                        ⭐ Premium
+                    </button>
+                    <div class="theme-toggle">
+                        <span class="theme-icon">🌙</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navigare între tipurile de calculatoare -->
+            <div class="calculator-nav">
+                <button class="nav-tab active" data-target="calc-basic" onclick="switchCalculator('calc-basic')">
+                    🔢 Standard
+                </button>
+                <button class="nav-tab" data-target="calc-health" onclick="switchCalculator('calc-health')">
+                    💪 BMI & Greutate
+                </button>
+                <button class="nav-tab" data-target="calc-taxes" onclick="switchCalculator('calc-taxes')">
+                    💸 Finanțe (Taxe & Credite)
+                </button>
+                <button class="nav-tab" data-target="calc-math" onclick="switchCalculator('calc-math')">
+                    📐 Formule
+                </button>
+                <button class="nav-tab" data-target="calc-time" onclick="switchCalculator('calc-time')">
+                    🕒 Timp & Vârstă
+                </button>
+                <button class="nav-tab" data-target="calc-convert" onclick="switchCalculator('calc-convert')">
+                    🌍 Conversii
+                </button>
+            </div>
+            
+            <!-- SECȚIUNE CALCULATOR STANDARD -->
+            <section id="calc-basic" class="calculator-section active">
+                <div class="display">
+                    <div class="display-expression" id="expression"></div>
+                    <div class="display-result" id="result">0</div>
+                </div>
+                
+                <div class="buttons">
+                    <button class="btn btn-clear" onclick="clearAll()">AC</button>
+                    <button class="btn btn-clear" onclick="clearEntry()">CE</button>
+                    <button class="btn btn-operator" onclick="appendOperator('%')">%</button>
+                    <button class="btn btn-operator" onclick="appendOperator('/')">÷</button>
+                    
+                    <button class="btn btn-number" onclick="appendNumber('7')">7</button>
+                    <button class="btn btn-number" onclick="appendNumber('8')">8</button>
+                    <button class="btn btn-number" onclick="appendNumber('9')">9</button>
+                    <button class="btn btn-operator" onclick="appendOperator('*')">×</button>
+                    
+                    <button class="btn btn-number" onclick="appendNumber('4')">4</button>
+                    <button class="btn btn-number" onclick="appendNumber('5')">5</button>
+                    <button class="btn btn-number" onclick="appendNumber('6')">6</button>
+                    <button class="btn btn-operator" onclick="appendOperator('-')">−</button>
+                    
+                    <button class="btn btn-number" onclick="appendNumber('1')">1</button>
+                    <button class="btn btn-number" onclick="appendNumber('2')">2</button>
+                    <button class="btn btn-number" onclick="appendNumber('3')">3</button>
+                    <button class="btn btn-operator" onclick="appendOperator('+')">+</button>
+                    
+                    <button class="btn btn-number btn-zero" onclick="appendNumber('0')">0</button>
+                    <button class="btn btn-number" onclick="appendDecimal()">.</button>
+                    <button class="btn btn-equals" onclick="calculate()">=</button>
+                </div>
+            </section>
+
+            <!-- SECȚIUNE CALCULATOARE SĂNĂTATE -->
+            <section id="calc-health" class="calculator-section">
+                <h2 class="section-title">💪 Calculatoare sănătate</h2>
+                <div class="section-grid">
+                    <!-- BMI -->
+                    <div class="card">
+                        <h3>BMI (Indice Masă Corporală)</h3>
+                        <div class="form-group">
+                            <label>Greutate (kg)</label>
+                            <input type="number" id="bmiWeight" min="1" placeholder="ex: 70">
+                        </div>
+                        <div class="form-group">
+                            <label>Înălțime (cm)</label>
+                            <input type="number" id="bmiHeight" min="1" placeholder="ex: 175">
+                        </div>
+                        <button class="btn-primary" onclick="calculateBMI()">Calculează BMI</button>
+                        <div class="result-box" id="bmiResult"></div>
+                    </div>
+
+                    <!-- Țintă greutate -->
+                    <div class="card">
+                        <h3>Țintă de greutate (BMI normal)</h3>
+                        <div class="form-group">
+                            <label>Înălțime (cm)</label>
+                            <input type="number" id="targetHeight" min="1" placeholder="ex: 175">
+                        </div>
+                        <button class="btn-primary" onclick="calculateWeightTarget()">Calculează interval sănătos</button>
+                        <div class="result-box" id="weightTargetResult"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECȚIUNE CALCULATOARE FINANȚE / TAXE -->
+            <section id="calc-taxes" class="calculator-section">
+                <h2 class="section-title">💸 Calculatoare finanțe, taxe & credite</h2>
+                <div class="section-grid">
+                    <!-- TVA -->
+                    <div class="card">
+                        <h3>TVA (România – 19% implicit)</h3>
+                        <div class="form-group">
+                            <label>Sumă fără TVA</label>
+                            <input type="number" id="vatBase" min="0" placeholder="ex: 100">
+                        </div>
+                        <div class="form-group">
+                            <label>Cotă TVA (%)</label>
+                            <input type="number" id="vatRate" min="0" max="99" value="19">
+                        </div>
+                        <button class="btn-primary" onclick="calculateVAT()">Calculează TVA</button>
+                        <div class="result-box" id="vatResult"></div>
+                    </div>
+
+                    <!-- Net / Brut simplificat -->
+                    <div class="card">
+                        <h3>Salariu Net / Brut (simplificat)</h3>
+                        <div class="form-group">
+                            <label>Sumă</label>
+                            <input type="number" id="salaryAmount" min="0" placeholder="ex: 5000">
+                        </div>
+                        <div class="form-group">
+                            <label>Tip sumă</label>
+                            <select id="salaryType">
+                                <option value="gross">Brut → Net (estimativ)</option>
+                                <option value="net">Net → Brut (estimativ)</option>
+                            </select>
+                        </div>
+                        <button class="btn-primary" onclick="calculateSalary()">Calculează</button>
+                        <div class="result-box small" id="salaryResult">
+                            <small>Atenție: model simplificat, nu ține cont de toate deducerile legale.</small>
+                        </div>
+                    </div>
+
+                    <!-- Credit / Rate bancare -->
+                    <div class="card full-row">
+                        <h3>Calculator rate credit (tip bancă)</h3>
+                        <div class="form-group">
+                            <label>Sumă credit (RON)</label>
+                            <input type="number" id="loanAmount" min="0" placeholder="ex: 50 000">
+                        </div>
+                        <div class="form-group">
+                            <label>Dobândă anuală (%)</label>
+                            <input type="number" id="loanRate" min="0" step="0.01" placeholder="ex: 8.5">
+                        </div>
+                        <div class="form-group">
+                            <label>Perioadă credit (ani)</label>
+                            <input type="number" id="loanYears" min="1" placeholder="ex: 5">
+                        </div>
+                        <div class="form-group">
+                            <label>Luni deja plătite (opțional)</label>
+                            <input type="number" id="loanPaidMonths" min="0" placeholder="ex: 12">
+                        </div>
+                        <button class="btn-primary" onclick="calculateLoan()">Calculează ratele</button>
+                        <div class="result-box" id="loanResult"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECȚIUNE FORMULE MATEMATICE -->
+            <section id="calc-math" class="calculator-section">
+                <h2 class="section-title">📐 Calculatoare formule matematice</h2>
+                <div class="section-grid">
+                    <!-- Procent -->
+                    <div class="card">
+                        <h3>Procent</h3>
+                        <div class="form-group">
+                            <label>Valoare</label>
+                            <input type="number" id="percentBase" placeholder="ex: 200">
+                        </div>
+                        <div class="form-group">
+                            <label>Procent (%)</label>
+                            <input type="number" id="percentRate" placeholder="ex: 15">
+                        </div>
+                        <button class="btn-primary" onclick="calculatePercent()">Calculează</button>
+                        <div class="result-box" id="percentResult"></div>
+                    </div>
+
+                    <!-- Regula de 3 simplă -->
+                    <div class="card">
+                        <h3>Regula de 3 simplă</h3>
+                        <div class="form-group inline">
+                            <input type="number" id="r3A" placeholder="a">
+                            <span>este la</span>
+                            <input type="number" id="r3B" placeholder="b">
+                        </div>
+                        <div class="form-group inline">
+                            <span>cum</span>
+                            <input type="number" id="r3C" placeholder="c">
+                            <span>este la x</span>
+                        </div>
+                        <button class="btn-primary" onclick="calculateRuleOfThree()">Calculează x</button>
+                        <div class="result-box" id="r3Result"></div>
+                    </div>
+
+                    <!-- Ecuație gradul II -->
+                    <div class="card full-row">
+                        <h3>Ecuație de gradul II: ax² + bx + c = 0</h3>
+                        <div class="form-group inline">
+                            <input type="number" id="qA" placeholder="a">
+                            <input type="number" id="qB" placeholder="b">
+                            <input type="number" id="qC" placeholder="c">
+                        </div>
+                        <button class="btn-primary" onclick="solveQuadratic()">Calculează rădăcinile</button>
+                        <div class="result-box" id="quadraticResult"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECȚIUNE TIMP & VÂRSTĂ -->
+            <section id="calc-time" class="calculator-section">
+                <h2 class="section-title">🕒 Calculatoare timp & vârstă</h2>
+                <div class="section-grid">
+                    <!-- Vârstă -->
+                    <div class="card">
+                        <h3>Calculator vârstă</h3>
+                        <div class="form-group">
+                            <label>Data nașterii</label>
+                            <input type="date" id="ageDob">
+                        </div>
+                        <div class="form-group">
+                            <label>Data de referință (opțional, implicit azi)</label>
+                            <input type="date" id="ageRefDate">
+                        </div>
+                        <button class="btn-primary" onclick="calculateAge()">Calculează vârsta</button>
+                        <div class="result-box" id="ageResult"></div>
+                    </div>
+
+                    <!-- Diferență între două date -->
+                    <div class="card">
+                        <h3>Diferență între două date</h3>
+                        <div class="form-group">
+                            <label>Data de început</label>
+                            <input type="date" id="diffStartDate">
+                        </div>
+                        <div class="form-group">
+                            <label>Data de sfârșit</label>
+                            <input type="date" id="diffEndDate">
+                        </div>
+                        <button class="btn-primary" onclick="calculateDateDiff()">Calculează diferența</button>
+                        <div class="result-box" id="dateDiffResult"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECȚIUNE CONVERSII -->
+            <section id="calc-convert" class="calculator-section">
+                <h2 class="section-title">🌍 Calculatoare conversii</h2>
+                <div class="section-grid">
+                    <!-- Conversie valutară -->
+                    <div class="card">
+                        <h3>Convertor valutar (exemplu RON / EUR / USD)</h3>
+                        <div class="form-group">
+                            <label>Suma</label>
+                            <input type="number" id="currencyAmount" placeholder="ex: 100">
+                        </div>
+                        <div class="form-group">
+                            <label>Din</label>
+                            <select id="currencyFrom">
+                                <option value="RON">RON</option>
+                                <option value="EUR">EUR</option>
+                                <option value="USD">USD</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>În</label>
+                            <select id="currencyTo">
+                                <option value="EUR">EUR</option>
+                                <option value="USD">USD</option>
+                                <option value="RON">RON</option>
+                            </select>
+                        </div>
+                        <button class="btn-primary" onclick="convertCurrency()">Convertește</button>
+                        <div class="result-box small" id="currencyResult">
+                            <small>Cursuri orientative. Pentru precizie, actualizează cu date reale de la banca ta sau BNR.</small>
+                        </div>
+                    </div>
+
+                    <!-- Conversie lungime -->
+                    <div class="card">
+                        <h3>Convertor lungime</h3>
+                        <div class="form-group">
+                            <label>Valoare</label>
+                            <input type="number" id="lengthValue" placeholder="ex: 1">
+                        </div>
+                        <div class="form-group">
+                            <label>Din</label>
+                            <select id="lengthFrom">
+                                <option value="m">metri (m)</option>
+                                <option value="cm">centimetri (cm)</option>
+                                <option value="km">kilometri (km)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>În</label>
+                            <select id="lengthTo">
+                                <option value="cm">centimetri (cm)</option>
+                                <option value="m">metri (m)</option>
+                                <option value="km">kilometri (km)</option>
+                            </select>
+                        </div>
+                        <button class="btn-primary" onclick="convertLength()">Convertește</button>
+                        <div class="result-box" id="lengthResult"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Banner publicitar jos -->
+            <div class="ad-banner-bottom" id="adBannerBottom">
+                <div class="ad-placeholder">
+                    <span>📢 Spațiu publicitar</span>
+                    <small>Înlocuiește cu Google AdSense</small>
+                </div>
+                <button class="ad-close" onclick="closeAd('adBannerBottom')">×</button>
+            </div>
+
+            <!-- Butoane de monetizare -->
+            <div class="monetization-footer">
+                <button class="btn-donate" onclick="showDonate()">💝 Susține proiectul</button>
+                <button class="btn-newsletter" onclick="showNewsletter()">📧 Newsletter</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Premium -->
+    <div class="modal" id="premiumModal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('premiumModal')">&times;</span>
+            <h2>⭐ Upgrade la Premium</h2>
+            <div class="premium-features">
+                <div class="feature">✓ Calculator științific avansat</div>
+                <div class="feature">✓ Istoric calcule nelimitat</div>
+                <div class="feature">✓ Export calcule în PDF</div>
+                <div class="feature">✓ Fără reclame</div>
+                <div class="feature">✓ Temi personalizate</div>
+                <div class="feature">✓ Suport priorititar</div>
+            </div>
+            <div class="pricing">
+                <div class="price-option">
+                    <h3>Lunar</h3>
+                    <div class="price">29 RON<span>/lună</span></div>
+                    <button class="btn-buy" onclick="buyPremium('monthly')">Cumpără acum</button>
+                </div>
+                <div class="price-option featured">
+                    <div class="badge">POPULAR</div>
+                    <h3>Anual</h3>
+                    <div class="price">249 RON<span>/an</span></div>
+                    <div class="savings">Economisești 99 RON!</div>
+                    <button class="btn-buy" onclick="buyPremium('yearly')">Cumpără acum</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Donații -->
+    <div class="modal" id="donateModal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('donateModal')">&times;</span>
+            <h2>💝 Susține proiectul</h2>
+            <p>Dacă îți place calculatorul, consideră să susții dezvoltarea!</p>
+            <div class="donate-options">
+                <button class="donate-btn" onclick="donate(10)">10 RON</button>
+                <button class="donate-btn" onclick="donate(25)">25 RON</button>
+                <button class="donate-btn" onclick="donate(50)">50 RON</button>
+                <button class="donate-btn" onclick="donate(100)">100 RON</button>
+            </div>
+            <div class="donate-custom">
+                <input type="number" id="customAmount" placeholder="Sumă personalizată" min="1">
+                <button class="btn-buy" onclick="donateCustom()">Donează</button>
+            </div>
+            <p class="donate-info">💳 Integrează PayPal, Stripe sau Revolut</p>
+        </div>
+    </div>
+
+    <!-- Modal Newsletter -->
+    <div class="modal" id="newsletterModal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('newsletterModal')">&times;</span>
+            <h2>📧 Abonează-te la Newsletter</h2>
+            <p>Primește actualizări despre noi funcții și sfaturi!</p>
+            <form class="newsletter-form" onsubmit="subscribeNewsletter(event)">
+                <input type="email" id="emailInput" placeholder="Email-ul tău" required>
+                <button type="submit" class="btn-buy">Abonează-te</button>
+            </form>
+            <p class="privacy-note">🔒 Respectăm confidențialitatea ta. Fără spam.</p>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
