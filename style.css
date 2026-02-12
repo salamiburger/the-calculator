@@ -303,6 +303,33 @@ body {
     font-size: 12px;
 }
 
+.salary-table {
+    width: 100%;
+    margin-top: 6px;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.salary-table td {
+    padding: 4px 4px;
+}
+
+.salary-table tr:nth-child(odd) {
+    background: rgba(255, 255, 255, 0.6);
+}
+
+.salary-table tr:nth-child(even) {
+    background: rgba(240, 244, 255, 0.6);
+}
+
+.salary-table .salary-net td {
+    font-weight: 700;
+}
+
+.salary-table .salary-employer td {
+    font-weight: 700;
+}
+
 .btn {
     border: none;
     border-radius: 15px;

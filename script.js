@@ -71,6 +71,45 @@ const translations = {
         salary_disclaimer: 'Atenție: model simplificat, nu ține cont de toate deducerile legale.',
         currency_disclaimer: 'Cursuri orientative. Pentru precizie, actualizează cu date reale de la banca ta sau BNR.',
 
+        // Premium / Donate / Newsletter
+        btn_donate_footer: '💝 Susține proiectul',
+        btn_newsletter_footer: '📧 Newsletter',
+
+        premium_title: '⭐ Upgrade la Premium',
+        premium_feature_scientific: '✓ Calculator științific avansat',
+        premium_feature_history: '✓ Istoric calcule nelimitat',
+        premium_feature_export: '✓ Export calcule în PDF',
+        premium_feature_no_ads: '✓ Fără reclame',
+        premium_feature_themes: '✓ Temi personalizate',
+        premium_feature_support: '✓ Suport priorititar',
+        premium_plan_monthly_label: 'Lunar',
+        premium_plan_monthly_price: '29 RON',
+        premium_plan_monthly_suffix: '/lună',
+        premium_plan_yearly_label: 'Anual',
+        premium_plan_yearly_price: '249 RON',
+        premium_plan_yearly_suffix: '/an',
+        premium_plan_savings: 'Economisești 99 RON!',
+        premium_badge_popular: 'POPULAR',
+        premium_btn_buy: 'Cumpără acum',
+        premium_pay_monthly: '29 RON/lună',
+        premium_pay_yearly: '249 RON/an',
+        premium_payment_redirect: 'Redirecționare către plata pentru {plan}...\n\nIntegrează Stripe/PayPal aici!',
+
+        donate_title: '💝 Susține proiectul',
+        donate_intro: 'Dacă îți place calculatorul, consideră să susții dezvoltarea!',
+        donate_ph_custom_amount: 'Sumă personalizată',
+        donate_btn: 'Donează',
+        donate_note: '💳 Integrează PayPal, Stripe sau Revolut',
+        donate_redirect: 'Redirecționare către donație de {amount} RON...\n\nIntegrează PayPal/Revolut/Stripe aici!',
+        donate_invalid_amount: 'Te rugăm să introduci o sumă validă!',
+
+        newsletter_title: '📧 Abonează-te la Newsletter',
+        newsletter_intro: 'Primește actualizări despre noi funcții și sfaturi!',
+        newsletter_ph_email: 'Email-ul tău',
+        newsletter_btn: 'Abonează-te',
+        newsletter_privacy: '🔒 Respectăm confidențialitatea ta. Fără spam.',
+        newsletter_success: 'Mulțumim! Email-ul {email} a fost înregistrat.\n\nIntegrează Mailchimp/SendGrid aici!',
+
         ph_weight_example: 'ex: 70',
         ph_height_example: 'ex: 175',
         ph_amount_example: 'ex: 100',
@@ -208,6 +247,45 @@ const translations = {
         salary_disclaimer: 'Note: simplified model, does not include all legal deductions.',
         currency_disclaimer: 'Approximate rates. For accuracy, use real data from your bank or central bank.',
 
+        // Premium / Donate / Newsletter
+        btn_donate_footer: '💝 Support this project',
+        btn_newsletter_footer: '📧 Newsletter',
+
+        premium_title: '⭐ Upgrade to Premium',
+        premium_feature_scientific: '✓ Advanced scientific calculator',
+        premium_feature_history: '✓ Unlimited calculation history',
+        premium_feature_export: '✓ Export calculations to PDF',
+        premium_feature_no_ads: '✓ No ads',
+        premium_feature_themes: '✓ Custom themes',
+        premium_feature_support: '✓ Priority support',
+        premium_plan_monthly_label: 'Monthly',
+        premium_plan_monthly_price: '29 RON',
+        premium_plan_monthly_suffix: '/month',
+        premium_plan_yearly_label: 'Yearly',
+        premium_plan_yearly_price: '249 RON',
+        premium_plan_yearly_suffix: '/year',
+        premium_plan_savings: 'Save 99 RON!',
+        premium_badge_popular: 'POPULAR',
+        premium_btn_buy: 'Buy now',
+        premium_pay_monthly: '29 RON/month',
+        premium_pay_yearly: '249 RON/year',
+        premium_payment_redirect: 'Redirecting to payment for {plan}...\n\nIntegrate Stripe/PayPal here!',
+
+        donate_title: '💝 Support this project',
+        donate_intro: 'If you enjoy this calculator, consider supporting its development!',
+        donate_ph_custom_amount: 'Custom amount',
+        donate_btn: 'Donate',
+        donate_note: '💳 Integrate PayPal, Stripe or Revolut',
+        donate_redirect: 'Redirecting to a donation of {amount} RON...\n\nIntegrate PayPal/Revolut/Stripe here!',
+        donate_invalid_amount: 'Please enter a valid amount!',
+
+        newsletter_title: '📧 Subscribe to the Newsletter',
+        newsletter_intro: 'Get updates about new features and tips!',
+        newsletter_ph_email: 'Your email',
+        newsletter_btn: 'Subscribe',
+        newsletter_privacy: '🔒 We respect your privacy. No spam.',
+        newsletter_success: 'Thank you! {email} has been registered.\n\nIntegrate Mailchimp/SendGrid here!',
+
         ph_weight_example: 'e.g. 70',
         ph_height_example: 'e.g. 175',
         ph_amount_example: 'e.g. 100',
@@ -343,6 +421,45 @@ const translations = {
 
         salary_disclaimer: 'Remarque : modèle simplifié, ne tient pas compte de toutes les déductions légales.',
         currency_disclaimer: 'Taux approximatifs. Pour la précision, utilisez les données réelles de votre banque.',
+
+        // Premium / Donate / Newsletter
+        btn_donate_footer: '💝 Soutenir le projet',
+        btn_newsletter_footer: '📧 Newsletter',
+
+        premium_title: '⭐ Passez en Premium',
+        premium_feature_scientific: '✓ Calculatrice scientifique avancée',
+        premium_feature_history: '✓ Historique illimité des calculs',
+        premium_feature_export: '✓ Export des calculs en PDF',
+        premium_feature_no_ads: '✓ Sans publicités',
+        premium_feature_themes: '✓ Thèmes personnalisés',
+        premium_feature_support: '✓ Support prioritaire',
+        premium_plan_monthly_label: 'Mensuel',
+        premium_plan_monthly_price: '29 RON',
+        premium_plan_monthly_suffix: '/mois',
+        premium_plan_yearly_label: 'Annuel',
+        premium_plan_yearly_price: '249 RON',
+        premium_plan_yearly_suffix: '/an',
+        premium_plan_savings: 'Économisez 99 RON !',
+        premium_badge_popular: 'POPULAIRE',
+        premium_btn_buy: 'Acheter',
+        premium_pay_monthly: '29 RON/mois',
+        premium_pay_yearly: '249 RON/an',
+        premium_payment_redirect: 'Redirection vers le paiement pour {plan}...\n\nIntégrez Stripe/PayPal ici !',
+
+        donate_title: '💝 Soutenir le projet',
+        donate_intro: 'Si vous appréciez cette calculatrice, pensez à soutenir son développement !',
+        donate_ph_custom_amount: 'Montant personnalisé',
+        donate_btn: 'Faire un don',
+        donate_note: '💳 Intégrez PayPal, Stripe ou Revolut',
+        donate_redirect: 'Redirection vers un don de {amount} RON...\n\nIntégrez PayPal/Revolut/Stripe ici !',
+        donate_invalid_amount: 'Veuillez saisir un montant valide !',
+
+        newsletter_title: '📧 Abonnez-vous à la newsletter',
+        newsletter_intro: 'Recevez des mises à jour sur les nouvelles fonctionnalités et des astuces !',
+        newsletter_ph_email: 'Votre e-mail',
+        newsletter_btn: 'S’abonner',
+        newsletter_privacy: '🔒 Nous respectons votre vie privée. Pas de spam.',
+        newsletter_success: 'Merci ! L’e-mail {email} a été enregistré.\n\nIntégrez Mailchimp/SendGrid ici !',
 
         ph_weight_example: 'ex : 70',
         ph_height_example: 'ex : 175',
@@ -480,6 +597,45 @@ const translations = {
         salary_disclaimer: 'Hinweis: vereinfachtes Modell, berücksichtigt nicht alle gesetzlichen Abzüge.',
         currency_disclaimer: 'Ungefähre Kurse. Für Genauigkeit echte Bank- oder Zentralbankdaten verwenden.',
 
+        // Premium / Donate / Newsletter
+        btn_donate_footer: '💝 Projekt unterstützen',
+        btn_newsletter_footer: '📧 Newsletter',
+
+        premium_title: '⭐ Auf Premium upgraden',
+        premium_feature_scientific: '✓ Erweiterter wissenschaftlicher Rechner',
+        premium_feature_history: '✓ Unbegrenzter Berechnungsverlauf',
+        premium_feature_export: '✓ Berechnungen als PDF exportieren',
+        premium_feature_no_ads: '✓ Keine Werbung',
+        premium_feature_themes: '✓ Eigene Themes',
+        premium_feature_support: '✓ Priorisierter Support',
+        premium_plan_monthly_label: 'Monatlich',
+        premium_plan_monthly_price: '29 RON',
+        premium_plan_monthly_suffix: '/Monat',
+        premium_plan_yearly_label: 'Jährlich',
+        premium_plan_yearly_price: '249 RON',
+        premium_plan_yearly_suffix: '/Jahr',
+        premium_plan_savings: 'Spare 99 RON!',
+        premium_badge_popular: 'BELIEBT',
+        premium_btn_buy: 'Jetzt kaufen',
+        premium_pay_monthly: '29 RON/Monat',
+        premium_pay_yearly: '249 RON/Jahr',
+        premium_payment_redirect: 'Weiterleitung zur Zahlung für {plan}...\n\nIntegriere Stripe/PayPal hier!',
+
+        donate_title: '💝 Projekt unterstützen',
+        donate_intro: 'Wenn dir dieser Rechner gefällt, unterstütze seine Weiterentwicklung!',
+        donate_ph_custom_amount: 'Benutzerdefinierter Betrag',
+        donate_btn: 'Spenden',
+        donate_note: '💳 Integriere PayPal, Stripe oder Revolut',
+        donate_redirect: 'Weiterleitung zu einer Spende von {amount} RON...\n\nIntegriere PayPal/Revolut/Stripe hier!',
+        donate_invalid_amount: 'Bitte gib einen gültigen Betrag ein!',
+
+        newsletter_title: '📧 Newsletter abonnieren',
+        newsletter_intro: 'Erhalte Updates zu neuen Funktionen und Tipps!',
+        newsletter_ph_email: 'Deine E-Mail-Adresse',
+        newsletter_btn: 'Abonnieren',
+        newsletter_privacy: '🔒 Wir respektieren deine Privatsphäre. Kein Spam.',
+        newsletter_success: 'Danke! {email} wurde registriert.\n\nIntegriere Mailchimp/SendGrid hier!',
+
         ph_weight_example: 'z.B. 70',
         ph_height_example: 'z.B. 175',
         ph_amount_example: 'z.B. 100',
@@ -606,6 +762,12 @@ function applyTranslations() {
         const key = el.getAttribute('data-i18n-placeholder');
         const translated = t(key);
         if (translated) el.placeholder = translated;
+    });
+
+    // Elements visible only for specific languages (e.g. salary calculator only in Romanian)
+    document.querySelectorAll('[data-lang-only]').forEach((el) => {
+        const lang = el.getAttribute('data-lang-only');
+        el.style.display = currentLang === lang ? '' : 'none';
     });
 }
 
@@ -1035,28 +1197,59 @@ function calculateSalary() {
         return;
     }
 
-    // Approximate contributions: CAS 25%, CASS 10%, impozit 10% pe baza impozabilă
-    let gross, net;
+    // Contribuții tipice România 2026: CAS 25%, CASS 10%, IV 10%, CAM 2.25%
+    const CAS_RATE = 0.25;
+    const CASS_RATE = 0.10;
+    const IV_RATE = 0.10;
+    const CAM_RATE = 0.0225;
 
-    if (type === 'gross') {
-        gross = amount;
-        const cas = 0.25 * gross;
-        const cass = 0.10 * gross;
-        const taxable = gross - cas - cass;
-        const incomeTax = 0.10 * taxable;
-        net = gross - cas - cass - incomeTax;
-    } else {
-        // Reverse calculation (very rough)
-        net = amount;
-        gross = net / 0.585; // aproximare inversă
+    function fromGross(gross) {
+        const cas = CAS_RATE * gross;
+        const cass = CASS_RATE * gross;
+        let taxable = gross - cas - cass;
+        if (taxable < 0) taxable = 0;
+        const incomeTax = IV_RATE * taxable;
+        const net = gross - cas - cass - incomeTax;
+        const cam = CAM_RATE * gross;
+        const employerCost = gross + cam;
+        return { gross, net, cas, cass, taxable, incomeTax, cam, employerCost };
     }
+
+    let result;
+    if (type === 'gross') {
+        result = fromGross(amount);
+    } else {
+        // Net -> Brut: căutare binară pentru a aproxima brutul
+        let low = amount;
+        let high = amount * 3;
+        for (let i = 0; i < 40; i++) {
+            const mid = (low + high) / 2;
+            const r = fromGross(mid);
+            if (r.net < amount) {
+                low = mid;
+            } else {
+                high = mid;
+            }
+            result = r;
+        }
+        // Forțăm netul afișat să fie exact suma introdusă
+        result.net = amount;
+    }
+
+    const { gross, net, cas, cass, taxable, incomeTax, cam, employerCost } = result;
 
     output.innerHTML = `
         <strong>${t('salary_result_title')}</strong><br>
-        ${t('salary_result_body', {
-            gross: gross.toFixed(0),
-            net: net.toFixed(0)
-        }).replace('\n', '<br>')}<br>
+        <table class="salary-table">
+            <tr><td>Salariu brut</td><td>${gross.toFixed(0)} RON</td></tr>
+            <tr><td>CAS 25%</td><td>− ${cas.toFixed(0)} RON</td></tr>
+            <tr><td>CASS 10%</td><td>− ${cass.toFixed(0)} RON</td></tr>
+            <tr><td>Bază impozabilă</td><td>${taxable.toFixed(0)} RON</td></tr>
+            <tr><td>Impozit pe venit 10%</td><td>− ${incomeTax.toFixed(0)} RON</td></tr>
+            <tr class="salary-net"><td>Salariu net</td><td><strong>${net.toFixed(0)} RON</strong></td></tr>
+            <tr><td>Contribuție muncă (CAM) 2.25%</td><td>${cam.toFixed(0)} RON</td></tr>
+            <tr class="salary-employer"><td>Cost total angajator</td><td><strong>${employerCost.toFixed(0)} RON</strong></td></tr>
+        </table>
         <small>${t('salary_result_note')}</small>
     `;
     trackEvent('Taxes', 'Salary', type === 'gross' ? 'GrossToNet' : 'NetToGross');
@@ -1159,13 +1352,10 @@ function closeModal(modalId) {
 
 function buyPremium(plan) {
     // Integrează cu Stripe, PayPal sau alt serviciu de plată
-    const prices = {
-        monthly: 29,
-        yearly: 249
-    };
-    
-    alert(`Redirecționare către plata pentru ${plan === 'monthly' ? '29 RON/lună' : '249 RON/an'}...\n\nIntegrează Stripe/PayPal aici!`);
-    
+    const planText = plan === 'monthly' ? t('premium_pay_monthly') : t('premium_pay_yearly');
+
+    alert(t('premium_payment_redirect', { plan: planText }));
+
     // Exemplu de integrare:
     // window.location.href = `https://your-payment-link.com/premium?plan=${plan}`;
     
@@ -1176,7 +1366,7 @@ function buyPremium(plan) {
 }
 
 function donate(amount) {
-    alert(`Redirecționare către donație de ${amount} RON...\n\nIntegrează PayPal/Revolut/Stripe aici!`);
+    alert(t('donate_redirect', { amount }));
     
     // Exemplu:
     // window.location.href = `https://paypal.me/yourusername/${amount}`;
@@ -1191,7 +1381,7 @@ function donateCustom() {
     if (amount && amount > 0) {
         donate(amount);
     } else {
-        alert('Te rugăm să introduci o sumă validă!');
+        alert(t('donate_invalid_amount'));
     }
 }
 
@@ -1200,7 +1390,7 @@ function subscribeNewsletter(event) {
     const email = document.getElementById('emailInput').value;
     
     // Integrează cu Mailchimp, SendGrid, sau alt serviciu
-    alert(`Mulțumim! Email-ul ${email} a fost înregistrat.\n\nIntegrează Mailchimp/SendGrid aici!`);
+    alert(t('newsletter_success', { email }));
     
     // Exemplu cu fetch:
     // fetch('https://your-api.com/newsletter', {

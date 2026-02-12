@@ -139,8 +139,8 @@
                         <div class="result-box" id="vatResult"></div>
                     </div>
 
-                    <!-- Net / Brut simplificat -->
-                    <div class="card">
+                    <!-- Net / Brut simplificat (doar pentru limba română) -->
+                    <div class="card" data-lang-only="ro">
                         <h3 data-i18n="card_salary_title">Salariu Net / Brut (simplificat)</h3>
                         <div class="form-group">
                             <label data-i18n="label_amount">Sumă</label>
@@ -343,8 +343,8 @@
 
             <!-- Butoane de monetizare -->
             <div class="monetization-footer">
-                <button class="btn-donate" onclick="showDonate()">💝 Susține proiectul</button>
-                <button class="btn-newsletter" onclick="showNewsletter()">📧 Newsletter</button>
+                <button class="btn-donate" onclick="showDonate()" data-i18n="btn_donate_footer">💝 Susține proiectul</button>
+                <button class="btn-newsletter" onclick="showNewsletter()" data-i18n="btn_newsletter_footer">📧 Newsletter</button>
             </div>
         </div>
     </div>
@@ -353,27 +353,33 @@
     <div class="modal" id="premiumModal">
         <div class="modal-content">
             <span class="close" onclick="closeModal('premiumModal')">&times;</span>
-            <h2>⭐ Upgrade la Premium</h2>
+            <h2 data-i18n="premium_title">⭐ Upgrade la Premium</h2>
             <div class="premium-features">
-                <div class="feature">✓ Calculator științific avansat</div>
-                <div class="feature">✓ Istoric calcule nelimitat</div>
-                <div class="feature">✓ Export calcule în PDF</div>
-                <div class="feature">✓ Fără reclame</div>
-                <div class="feature">✓ Temi personalizate</div>
-                <div class="feature">✓ Suport priorititar</div>
+                <div class="feature" data-i18n="premium_feature_scientific">✓ Calculator științific avansat</div>
+                <div class="feature" data-i18n="premium_feature_history">✓ Istoric calcule nelimitat</div>
+                <div class="feature" data-i18n="premium_feature_export">✓ Export calcule în PDF</div>
+                <div class="feature" data-i18n="premium_feature_no_ads">✓ Fără reclame</div>
+                <div class="feature" data-i18n="premium_feature_themes">✓ Temi personalizate</div>
+                <div class="feature" data-i18n="premium_feature_support">✓ Suport priorititar</div>
             </div>
             <div class="pricing">
                 <div class="price-option">
-                    <h3>Lunar</h3>
-                    <div class="price">29 RON<span>/lună</span></div>
-                    <button class="btn-buy" onclick="buyPremium('monthly')">Cumpără acum</button>
+                    <h3 data-i18n="premium_plan_monthly_label">Lunar</h3>
+                    <div class="price">
+                        <span data-i18n="premium_plan_monthly_price">29 RON</span>
+                        <span data-i18n="premium_plan_monthly_suffix">/lună</span>
+                    </div>
+                    <button class="btn-buy" onclick="buyPremium('monthly')" data-i18n="premium_btn_buy">Cumpără acum</button>
                 </div>
                 <div class="price-option featured">
-                    <div class="badge">POPULAR</div>
-                    <h3>Anual</h3>
-                    <div class="price">249 RON<span>/an</span></div>
-                    <div class="savings">Economisești 99 RON!</div>
-                    <button class="btn-buy" onclick="buyPremium('yearly')">Cumpără acum</button>
+                    <div class="badge" data-i18n="premium_badge_popular">POPULAR</div>
+                    <h3 data-i18n="premium_plan_yearly_label">Anual</h3>
+                    <div class="price">
+                        <span data-i18n="premium_plan_yearly_price">249 RON</span>
+                        <span data-i18n="premium_plan_yearly_suffix">/an</span>
+                    </div>
+                    <div class="savings" data-i18n="premium_plan_savings">Economisești 99 RON!</div>
+                    <button class="btn-buy" onclick="buyPremium('yearly')" data-i18n="premium_btn_buy">Cumpără acum</button>
                 </div>
             </div>
         </div>
@@ -383,8 +389,8 @@
     <div class="modal" id="donateModal">
         <div class="modal-content">
             <span class="close" onclick="closeModal('donateModal')">&times;</span>
-            <h2>💝 Susține proiectul</h2>
-            <p>Dacă îți place calculatorul, consideră să susții dezvoltarea!</p>
+            <h2 data-i18n="donate_title">💝 Susține proiectul</h2>
+            <p data-i18n="donate_intro">Dacă îți place calculatorul, consideră să susții dezvoltarea!</p>
             <div class="donate-options">
                 <button class="donate-btn" onclick="donate(10)">10 RON</button>
                 <button class="donate-btn" onclick="donate(25)">25 RON</button>
@@ -392,10 +398,10 @@
                 <button class="donate-btn" onclick="donate(100)">100 RON</button>
             </div>
             <div class="donate-custom">
-                <input type="number" id="customAmount" placeholder="Sumă personalizată" min="1">
-                <button class="btn-buy" onclick="donateCustom()">Donează</button>
+                <input type="number" id="customAmount" placeholder="Sumă personalizată" min="1" data-i18n-placeholder="donate_ph_custom_amount">
+                <button class="btn-buy" onclick="donateCustom()" data-i18n="donate_btn">Donează</button>
             </div>
-            <p class="donate-info">💳 Integrează PayPal, Stripe sau Revolut</p>
+            <p class="donate-info" data-i18n="donate_note">💳 Integrează PayPal, Stripe sau Revolut</p>
         </div>
     </div>
 
@@ -403,13 +409,13 @@
     <div class="modal" id="newsletterModal">
         <div class="modal-content">
             <span class="close" onclick="closeModal('newsletterModal')">&times;</span>
-            <h2>📧 Abonează-te la Newsletter</h2>
-            <p>Primește actualizări despre noi funcții și sfaturi!</p>
+            <h2 data-i18n="newsletter_title">📧 Abonează-te la Newsletter</h2>
+            <p data-i18n="newsletter_intro">Primește actualizări despre noi funcții și sfaturi!</p>
             <form class="newsletter-form" onsubmit="subscribeNewsletter(event)">
-                <input type="email" id="emailInput" placeholder="Email-ul tău" required>
-                <button type="submit" class="btn-buy">Abonează-te</button>
+                <input type="email" id="emailInput" placeholder="Email-ul tău" required data-i18n-placeholder="newsletter_ph_email">
+                <button type="submit" class="btn-buy" data-i18n="newsletter_btn">Abonează-te</button>
             </form>
-            <p class="privacy-note">🔒 Respectăm confidențialitatea ta. Fără spam.</p>
+            <p class="privacy-note" data-i18n="newsletter_privacy">🔒 Respectăm confidențialitatea ta. Fără spam.</p>
         </div>
     </div>
     
